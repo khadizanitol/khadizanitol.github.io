@@ -81,13 +81,16 @@ export const DEFAULT_PROFILE: PortfolioProfile = {
   fiverrUrl: 'https://www.fiverr.com/sellers/khadiza_nitol',
   metrics: [
     { value: '100%', label: 'Bank & Ledger Reconciliation Accuracy' },
-    { value: '6+ Platforms', label: 'QuickBooks, Xero, Wave, Sage, Tally & Excel' },
+    { value: '9+ Platforms', label: 'QuickBooks Online & Desktop, Xero, MYOB, Wave & Excel' },
     { value: '120+', label: 'Cleanups, Monthly Closes & Tax Books' },
     { value: '24 hrs', label: 'Fast Response & Dedicated Reporting' },
   ],
   softwareStack: [
     { name: 'QuickBooks Online', focus: 'Setup, Cleanup & Monthly Close' },
+    { name: 'QuickBooks Desktop', focus: 'Enterprise Ledger, Job Costing & Migration' },
     { name: 'Xero', focus: 'Cloud Ledger & Multi-Currency' },
+    { name: 'MYOB', focus: 'Accounting, BAS & Payroll Reporting' },
+    { name: 'EasyBusinessApp', focus: 'Invoicing, Expense & Cloud Bookkeeping' },
     { name: 'Wave & FreshBooks', focus: 'Small Business Bookkeeping' },
     { name: 'Sage & Tally', focus: 'Enterprise Ledger & Inventory' },
     { name: 'Microsoft Excel', focus: 'Financial Modeling & Schedules' },

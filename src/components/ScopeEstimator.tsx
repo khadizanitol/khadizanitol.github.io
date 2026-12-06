@@ -5,7 +5,14 @@ interface ScopeEstimatorProps {
   onApplyScope: (summary: string, scopeName: string) => void;
 }
 
-const SOFTWARES = ['QuickBooks Online', 'Xero', 'Wave / Sage / Tally', 'Excel / Migration'];
+const SOFTWARES = [
+  'QuickBooks Online',
+  'QuickBooks Desktop',
+  'Xero',
+  'MYOB',
+  'EasyBusinessApp',
+  'Wave / Sage / Tally',
+];
 const VOLUMES = ['Under 150 txns/mo', '150–500 txns/mo', '500+ txns/mo'];
 const NEEDS = ['Monthly Bookkeeping', 'Catch-Up / Clean-Up', 'AP/AR & Financial Pack'];
 

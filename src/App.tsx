@@ -20,7 +20,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { CustomizeModal } from './components/CustomizeModal';
 import { ScopeEstimator } from './components/ScopeEstimator';
 
-const STORAGE_KEY = 'khadizanitol_accounting_profile_v2';
+const STORAGE_KEY = 'khadizanitol_accounting_profile_v3';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -413,7 +413,7 @@ export default function App() {
                     <div className="text-xs text-slate-600 mt-0.5">{tool.focus}</div>
                   </div>
                   <span className="text-xs font-mono text-orange-600 font-semibold tabular-nums shrink-0">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
               ))}
