@@ -1,4 +1,8 @@
-export type ProjectCategory = 'All' | 'Web Development' | 'UI/UX Design' | 'Brand & Growth';
+export type ProjectCategory =
+  | 'All'
+  | 'QuickBooks & Xero'
+  | 'Reconciliation & Cleanup'
+  | 'Financial Reporting';
 
 export interface ProjectItem {
   id: string;
@@ -13,7 +17,7 @@ export interface ProjectItem {
   solution: string;
   deliverables: string[];
   featured?: boolean;
-  visualVariant: 'fintech' | 'commerce' | 'editorial' | 'analytics' | 'brand';
+  visualVariant: 'cleanup' | 'monthly-close' | 'ap-ar' | 'migration' | 'reporting';
 }
 
 export interface ServiceItem {
@@ -37,6 +41,11 @@ export interface MetricItem {
   label: string;
 }
 
+export interface SoftwareItem {
+  name: string;
+  focus: string;
+}
+
 export interface PortfolioProfile {
   name: string;
   kicker: string;
@@ -51,6 +60,7 @@ export interface PortfolioProfile {
   upworkUrl: string;
   fiverrUrl: string;
   metrics: MetricItem[];
+  softwareStack: SoftwareItem[];
   services: ServiceItem[];
   projects: ProjectItem[];
   testimonials: TestimonialItem[];
@@ -58,11 +68,11 @@ export interface PortfolioProfile {
 
 export const DEFAULT_PROFILE: PortfolioProfile = {
   name: 'Khadiza Nitol',
-  kicker: 'Digital Product Designer & Web Specialist · Available for Freelance',
-  headline: 'Designing & building clear, high-converting',
-  headlineItalic: 'web experiences.',
-  bio: 'I partner with founders, growing teams, and agencies worldwide through Upwork, Fiverr, and direct engagements—turning complex product ideas into fast, trustworthy interfaces and measurable business outcomes.',
-  location: 'Dhaka, Bangladesh · Working Worldwide',
+  kicker: 'Certified Cloud Bookkeeper & Accounting Specialist · QuickBooks · Xero · Wave',
+  headline: 'Audit-ready books & crystal-clear',
+  headlineItalic: 'financial clarity.',
+  bio: 'Detail-oriented Accounting & Bookkeeping Specialist helping global businesses stay compliant, organized, and decision-ready. Experienced in QuickBooks Online, Xero, Wave, Sage, Tally, and Excel—managing general ledger accounting, bank reconciliations, AP/AR, month-end close, and accurate P&L & Balance Sheet reporting.',
+  location: 'Global Remote · US, UK, CA, AU & EU Timezones',
   email: 'khadizanitol@gmail.com',
   domain: 'khadizanitol.github.io',
   portraitUrl: '/assets/aistudio/Nitol_Pic_54262d55.jpeg',
@@ -70,157 +80,179 @@ export const DEFAULT_PROFILE: PortfolioProfile = {
   upworkUrl: 'https://www.upwork.com/freelancers/khadizanitol',
   fiverrUrl: 'https://www.fiverr.com/sellers/khadiza_nitol',
   metrics: [
-    { value: '5+ Years', label: 'Client Delivery & Product Craft' },
-    { value: '120+', label: 'Projects Completed Globally' },
-    { value: '99%', label: 'Client Satisfaction & Repeat Rate' },
-    { value: '24 hrs', label: 'Typical Response Turnaround' },
+    { value: '100%', label: 'Bank & Ledger Reconciliation Accuracy' },
+    { value: '6+ Platforms', label: 'QuickBooks, Xero, Wave, Sage, Tally & Excel' },
+    { value: '120+', label: 'Cleanups, Monthly Closes & Tax Books' },
+    { value: '24 hrs', label: 'Fast Response & Dedicated Reporting' },
+  ],
+  softwareStack: [
+    { name: 'QuickBooks Online', focus: 'Setup, Cleanup & Monthly Close' },
+    { name: 'Xero', focus: 'Cloud Ledger & Multi-Currency' },
+    { name: 'Wave & FreshBooks', focus: 'Small Business Bookkeeping' },
+    { name: 'Sage & Tally', focus: 'Enterprise Ledger & Inventory' },
+    { name: 'Microsoft Excel', focus: 'Financial Modeling & Schedules' },
+    { name: 'Stripe · Shopify · PayPal', focus: 'Clearing & Fee Reconciliation' },
   ],
   services: [
     {
       index: '01.',
-      title: 'Custom Web Development',
+      title: 'Full-Cycle Monthly Bookkeeping',
       description:
-        'Responsive, fast-loading websites and React applications engineered for clarity, accessibility, and clean GitHub Pages or cloud deployment.',
-      deliverables: 'React / TypeScript · Tailwind CSS · Static & Full-Stack Builds',
+        'Accurate day-to-day transaction categorization, general ledger maintenance, expense tracking, and reliable month-end closing procedures so your books stay tax-ready year-round.',
+      deliverables: 'General Ledger · Chart of Accounts · Month-End Close',
     },
     {
       index: '02.',
-      title: 'UI/UX & Product Systems',
+      title: 'Catch-Up & Clean-Up Bookkeeping',
       description:
-        'Structured user flows, component libraries, and desktop-to-mobile prototypes that eliminate friction and elevate product credibility.',
-      deliverables: 'Design Systems · Wireframes · Interactive Prototypes',
+        'Untangling months or years of uncategorized transactions, duplicate entries, and un-reconciled clearing accounts to bring historical books into 100% balance before tax deadlines.',
+      deliverables: 'Historical Cleanup · Variance Resolution · CPA Handoff',
     },
     {
       index: '03.',
-      title: 'Conversion Landing Pages',
+      title: 'Bank, Credit Card & Payment Reconciliation',
       description:
-        'Editorial storytelling paired with disciplined visual hierarchy designed to turn qualified visitors into booked calls and paying customers.',
-      deliverables: 'SaaS Launches · Portfolio Architecture · Copy Hierarchy',
+        'Line-by-line verification of checking accounts, corporate cards, Stripe, PayPal, and Shopify payouts against bank statements to eliminate discrepancies and missing entries.',
+      deliverables: 'Bank Feeds · Clearing Accounts · Zero-Variance Statements',
     },
     {
       index: '04.',
-      title: 'Brand Identity & Digital Growth',
+      title: 'Accounts Payable (AP) & Receivable (AR)',
       description:
-        'Cohesive visual direction, marketplace store optimization, and structured content assets that keep your brand memorable across every touchpoint.',
-      deliverables: 'Visual Direction · Pitch Decks · Social & Store Assets',
+        'Structured vendor bill tracking, payment scheduling, client invoicing, and aging summary reports that protect cash flow and prevent overdue receivables.',
+      deliverables: 'Invoice Management · Vendor Ledgers · AP/AR Aging Reports',
+    },
+    {
+      index: '05.',
+      title: 'Financial Statements & Management Reporting',
+      description:
+        'Executive-ready Profit & Loss (Income Statement), Balance Sheet, and Cash Flow Statements paired with concise variance notes for founders, lenders, and CPAs.',
+      deliverables: 'Profit & Loss · Balance Sheet · Cash Flow Analysis',
+    },
+    {
+      index: '06.',
+      title: 'Cloud Migration & Excel Financial Models',
+      description:
+        'Seamless migration from spreadsheets, Tally, or Wave into QuickBooks Online or Xero with verified opening trial balances and custom Excel reporting templates.',
+      deliverables: 'QBO / Xero Migration · Trial Balance Audit · Excel Schedules',
     },
   ],
   projects: [
     {
-      id: 'meridian-treasury',
+      id: 'qbo-ecommerce-cleanup',
       index: '01',
-      title: 'Meridian Treasury — B2B Cashflow Workspace',
-      category: 'UI/UX Design',
+      title: '18-Month QuickBooks Online Cleanup & Reconciliation',
+      category: 'Reconciliation & Cleanup',
       year: '2026',
-      client: 'Meridian Financial (UK)',
-      outcome: '+38% Faster Onboarding Completion',
+      client: 'US E-Commerce & DTC Brand',
+      outcome: '$42,800 Deductions Recovered',
       summary:
-        'Redesigned a multi-currency treasury dashboard and onboarding flow to simplify daily reconciliation for finance leads.',
+        'Rebuilt 18 months of neglected QuickBooks Online records, untangled Shopify and Stripe clearing discrepancies, and delivered CPA-ready year-end statements.',
       challenge:
-        'Finance operators struggled with fragmented spreadsheets and dense legacy tables during multi-account approvals.',
+        'Gross deposits were recorded as net revenue, leaving $180K+ in undeposited funds and duplicate merchant fee entries across four bank accounts.',
       solution:
-        'Introduced a unified ledger hierarchy with tabular financial figures, keyboard-friendly filters, and a streamlined three-step approval flow.',
-      deliverables: ['Design System', 'Web Application UI', 'Interactive Prototype'],
+        'Reconstructed the Chart of Accounts, reconciled 18 monthly statements line by line, separated merchant fees, and delivered clean Profit & Loss and Balance Sheet schedules.',
+      deliverables: ['Chart of Accounts Restructure', '18-Month Bank Reconciliation', 'CPA Tax Package'],
       featured: true,
-      visualVariant: 'fintech',
+      visualVariant: 'cleanup',
     },
     {
-      id: 'kinetix-storefront',
+      id: 'xero-agency-close',
       index: '02',
-      title: 'Vespera Atelier — Minimalist Commerce Flagship',
-      category: 'Web Development',
+      title: 'Full-Cycle Xero Bookkeeping & 5-Day Month-End Close',
+      category: 'QuickBooks & Xero',
       year: '2026',
-      client: 'Vespera Studio (Canada)',
-      outcome: '2.4x Mobile Checkout Conversion',
+      client: 'UK Digital Marketing Agency',
+      outcome: 'Closed by 5th Business Day',
       summary:
-        'Built a custom editorial storefront with instant collection filtering, lookbook storytelling, and zero-jank product drawers.',
+        'Established a disciplined monthly Xero workflow covering multi-currency client billing, contractor payables, VAT tracking, and executive financial packs.',
       challenge:
-        'Heavy template themes slowed mobile page loads above 4.8 seconds and buried product specifications.',
+        'Leadership waited up to 3 weeks after month-end to see real project margins and cash runway.',
       solution:
-        'Engineered a lightweight front-end architecture with crisp typographic hierarchy, sticky quick-size selection, and sub-second transitions.',
-      deliverables: ['Frontend Engineering', 'Responsive Storefront', 'Performance Audit'],
-      visualVariant: 'commerce',
+        'Configured automated bank rules, standardized accrual schedules, and instituted a repeatable 5-day close checklist with monthly variance briefs.',
+      deliverables: ['Xero Ledger Management', 'Multi-Currency Reconciliation', 'Monthly P&L Pack'],
+      visualVariant: 'monthly-close',
     },
     {
-      id: 'monograph-press',
+      id: 'ap-ar-control',
       index: '03',
-      title: 'Northstar Advisory — Executive Firm Presence',
-      category: 'Brand & Growth',
+      title: 'Accounts Payable / Receivable & Aging Control System',
+      category: 'Financial Reporting',
       year: '2025',
-      client: 'Northstar Partners (USA)',
-      outcome: '+64% Inbound Consultation Requests',
+      client: 'Canadian Wholesale & Logistics',
+      outcome: '99.4% On-Time Collections',
       summary:
-        'Repositioned a boutique management consultancy with an authoritative editorial web identity and structured case-study library.',
+        'Streamlined weekly AP vendor runs and AR customer invoicing in QuickBooks Online alongside custom Excel aging dashboards.',
       challenge:
-        'Outdated site copy and generic stock templates failed to reflect the firm’s enterprise track record.',
+        'Unbilled freight surcharges and missed vendor early-payment windows strained working capital.',
       solution:
-        'Created a restrained typography-led digital monograph pairing client outcome metrics directly with industry briefs.',
-      deliverables: ['Brand Positioning', 'Web Architecture', 'Case Study Templates'],
-      visualVariant: 'editorial',
+        'Implemented weekly AP/AR aging reviews, automated customer statement reminders, and matched every bill against purchase orders.',
+      deliverables: ['AP/AR Aging Schedules', 'Vendor Statement Audits', 'Cashflow Forecast'],
+      visualVariant: 'ap-ar',
     },
     {
-      id: 'pulse-telemetry',
+      id: 'multi-platform-migration',
       index: '04',
-      title: 'Clearpath Logistics — Fleet Operations Portal',
-      category: 'Web Development',
+      title: 'Tally & Excel to QuickBooks Online Cloud Migration',
+      category: 'QuickBooks & Xero',
       year: '2025',
-      client: 'Clearpath Freight (UAE)',
-      outcome: '41% Reduction in Dispatch Errors',
+      client: 'UAE Trading & Distribution Co.',
+      outcome: '$0.00 Trial Balance Variance',
       summary:
-        'Delivered a real-time dispatch overview and route status interface optimized for warehouse and operations managers.',
+        'Migrated 3 years of historical ledger balances, customer lists, and vendor histories from desktop Tally and spreadsheets into QuickBooks Online.',
       challenge:
-        'Dispatchers switched between four separate tools to verify shipment statuses and carrier handoffs.',
+        'Remote leadership lacked real-time visibility into branch expenses and opening inventory valuations.',
       solution:
-        'Consolidated live route tables, exception alerts, and carrier directories into one scannable operator console.',
-      deliverables: ['React Interface', 'Data Table Architecture', 'Responsive QA'],
+        'Audited closing trial balances, mapped historical accounts cleanly into QBO, verified comparative P&L totals, and trained internal staff.',
+      deliverables: ['Historical Data Migration', 'Trial Balance Verification', 'Opening Balances'],
       featured: true,
-      visualVariant: 'analytics',
+      visualVariant: 'migration',
     },
     {
-      id: 'solis-identity',
+      id: 'executive-financial-pack',
       index: '05',
-      title: 'Solis Botanicals — Packaging & Digital Launch',
-      category: 'Brand & Growth',
+      title: 'Executive P&L, Balance Sheet & Cash Flow Suite',
+      category: 'Financial Reporting',
       year: '2025',
-      client: 'Solis Care (Australia)',
-      outcome: 'Sold Out Launch Batch in 9 Days',
+      client: 'US B2B SaaS & Consulting Group',
+      outcome: '100% Lender & CPA Ready',
       summary:
-        'Directed digital launch assets, product storytelling pages, and clean typographic packaging guidelines for a skincare debut.',
+        'Prepared GAAP-aligned monthly financial statements, deferred revenue schedules, and department-level budget vs. actual reporting in Excel and Wave/QBO.',
       challenge:
-        'Needed to stand out in a crowded wellness category without loud gradients or cluttered badges.',
+        'Founders needed investor-grade financial statements ahead of a credit-line renewal and annual tax filing.',
       solution:
-        'Established a calm, high-contrast packaging and web launch kit anchored by crisp ingredient transparency.',
-      deliverables: ['Launch Landing Page', 'Visual Guidelines', 'Marketplace Assets'],
-      visualVariant: 'brand',
+        'Built linked three-statement financial packs with clear variance commentary and supporting workpapers for immediate CPA review.',
+      deliverables: ['3-Statement Reporting', 'Budget vs. Actuals', 'Audit Workpapers'],
+      visualVariant: 'reporting',
     },
   ],
   testimonials: [
     {
       quote:
-        'Khadiza transformed our rough product specs into a cohesive, executive-ready web interface ahead of schedule. Communication was crisp from day one.',
-      author: 'Daniel Mercer',
-      role: 'Head of Product',
-      company: 'Meridian Financial',
-      platform: 'Upwork',
-      outcome: 'Onboarding completion increased by 38% within 6 weeks of launch.',
-    },
-    {
-      quote:
-        'Rare combination of visual taste and technical reliability. She caught edge cases on mobile before we even reviewed the staging link.',
-      author: 'Claire Tremblay',
+        'Khadiza cleaned up over a year of messy QuickBooks Online entries and reconciled every Stripe payout down to the penny. Our CPA said it was the cleanest handoff we have ever submitted.',
+      author: 'Marcus Vance',
       role: 'Founder',
-      company: 'Vespera Studio',
-      platform: 'Fiverr',
-      outcome: 'Reduced mobile bounce rate and lifted checkout conversion by 2.4x.',
+      company: 'Alder & Co. Commerce',
+      platform: 'Upwork',
+      outcome: '18 months reconciled with $42,800 in missed deductions documented.',
     },
     {
       quote:
-        'Working with Khadiza felt like having a senior design partner embedded in our team. Every deliverable arrived documented and ready to ship.',
-      author: 'Tariq Al-Mansoor',
-      role: 'Operations Director',
-      company: 'Clearpath Freight',
+        'Remarkably thorough and dependable. She manages our monthly Xero close, AP/AR aging, and Profit & Loss statements before the 5th of every month without needing reminders.',
+      author: 'Hannah Sterling',
+      role: 'Managing Director',
+      company: 'Northbridge Creative',
+      platform: 'Fiverr',
+      outcome: 'Cut month-end close time from 19 days down to 5 business days.',
+    },
+    {
+      quote:
+        'If you want an accounting specialist who treats your ledger like her own business, hire Khadiza. Her Excel schedules and reconciliation workpapers saved us hours of audit prep.',
+      author: 'Faisal Al-Harbi',
+      role: 'Operations Controller',
+      company: 'Crescent Trade Partners',
       platform: 'LinkedIn',
-      outcome: 'Unified four manual workflows into a single daily dispatch portal.',
+      outcome: 'Zero trial-balance variance across a 3-year cloud migration.',
     },
   ],
 };
@@ -236,27 +268,27 @@ export interface SpecializationPreset {
 
 export const SPECIALIZATION_PRESETS: SpecializationPreset[] = [
   {
-    id: 'product-web',
-    label: 'Web & Product Design',
-    kicker: 'Digital Product Designer & Web Specialist · Available for Freelance',
-    headline: 'Designing & building clear, high-converting',
-    headlineItalic: 'web experiences.',
-    bio: 'I partner with founders, growing teams, and agencies worldwide through Upwork, Fiverr, and direct engagements—turning complex product ideas into fast, trustworthy interfaces and measurable business outcomes.',
+    id: 'full-cycle-bookkeeper',
+    label: 'Full-Cycle Bookkeeper (Default)',
+    kicker: 'Certified Cloud Bookkeeper & Accounting Specialist · QuickBooks · Xero · Wave',
+    headline: 'Audit-ready books & crystal-clear',
+    headlineItalic: 'financial clarity.',
+    bio: 'Detail-oriented Accounting & Bookkeeping Specialist helping global businesses stay compliant, organized, and decision-ready. Experienced in QuickBooks Online, Xero, Wave, Sage, Tally, and Excel—managing general ledger accounting, bank reconciliations, AP/AR, month-end close, and accurate P&L & Balance Sheet reporting.',
   },
   {
-    id: 'fullstack-dev',
-    label: 'Frontend & Web Engineering',
-    kicker: 'Frontend Engineer & React Specialist · Available for Freelance',
-    headline: 'Engineering fast, resilient interfaces for',
-    headlineItalic: 'modern teams.',
-    bio: 'I build responsive web applications, landing systems, and accessible front-end architectures using React, TypeScript, and clean modern tooling—delivered reliably for clients on Upwork, Fiverr, and direct contracts.',
+    id: 'qbo-xero-cleanup',
+    label: 'QuickBooks & Xero Cleanup Specialist',
+    kicker: 'QuickBooks Online & Xero Specialist · Catch-Up, Reconciliation & Tax-Ready Books',
+    headline: 'Turning messy ledgers into',
+    headlineItalic: 'CPA-ready precision.',
+    bio: 'Specializing in historical catch-up bookkeeping, multi-account bank & Stripe/Shopify reconciliations, Chart of Accounts restructuring, and spotless Balance Sheets ready for tax filing and audits.',
   },
   {
-    id: 'growth-strategy',
-    label: 'Digital Growth & Freelance Consulting',
-    kicker: 'Digital Strategist & Brand Specialist · Available for Freelance',
-    headline: 'Turning brand positioning into measurable',
-    headlineItalic: 'digital growth.',
-    bio: 'I help international businesses sharpen their online presence, conversion funnels, and digital campaigns with structured execution and clear reporting.',
+    id: 'virtual-controller',
+    label: 'Accounting & Financial Reporting Lead',
+    kicker: 'Accounting Specialist & Financial Reporting · AP/AR · P&L · Cash Flow',
+    headline: 'Dependable financial reporting for',
+    headlineItalic: 'growing teams.',
+    bio: 'Supporting founders and finance teams with structured month-end closes, accounts payable & receivable management, three-statement financial reporting, and Excel cash-flow modeling.',
   },
 ];

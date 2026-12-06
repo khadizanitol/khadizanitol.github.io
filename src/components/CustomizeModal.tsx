@@ -62,7 +62,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
   };
 
   const handleCopyDeployCommands = async () => {
-    const cmds = `npm install\nnpm run build\n# Push the generated dist/ contents (or configure GitHub Actions) to github.com/Khadizanitol/Khadizanitol.github.io`;
+    const cmds = `git init\ngit add .\ngit commit -m "Deploy Khadiza Nitol portfolio"\ngit branch -M main\ngit remote add origin https://github.com/Khadizanitol/Khadizanitol.github.io.git\ngit push -u origin main`;
     try {
       await navigator.clipboard.writeText(cmds);
       setCopiedCmd(true);
@@ -97,10 +97,10 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 backdrop-blur border-b border-zinc-200">
           <div>
             <h2 id="customize-modal-title" className="text-base font-bold text-zinc-950">
-              Portfolio Studio &amp; GitHub Pages Setup
+              Portfolio Studio &amp; GitHub Pages Deployment
             </h2>
             <p className="text-xs text-zinc-500">
-              Customize your bio or copy deployment steps for {DEFAULT_PROFILE.domain}
+              Customize your profile or follow the steps below to go live at {DEFAULT_PROFILE.domain}
             </p>
           </div>
           <button
@@ -114,29 +114,29 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
         </div>
 
         <div className="p-6 space-y-8">
-          <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-5 space-y-3">
+          <div className="bg-zinc-100 border border-zinc-200 rounded-xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-semibold text-zinc-950">
-                Publish to Khadizanitol.github.io
+                Make Khadizanitol.github.io Live (3 Steps)
               </h3>
               <button
                 type="button"
                 onClick={handleCopyDeployCommands}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-800 bg-white border border-zinc-200 hover:border-zinc-400 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-800 bg-white border border-zinc-300 hover:border-zinc-500 rounded-lg transition-colors whitespace-nowrap"
               >
-                {copiedCmd ? <Check className="w-3.5 h-3.5 text-blue-700" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedCmd ? 'Copied Commands' : 'Copy Build Commands'}</span>
+                {copiedCmd ? <Check className="w-3.5 h-3.5 text-zinc-900" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedCmd ? 'Copied Git Commands' : 'Copy Git Push Commands'}</span>
               </button>
             </div>
-            <ol className="text-xs text-zinc-600 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <ol className="text-xs text-zinc-700 space-y-1.5 list-decimal list-inside leading-relaxed">
               <li>
-                Create a public GitHub repository named <strong className="text-zinc-900">Khadizanitol.github.io</strong> under your <code className="font-mono text-zinc-800">Khadizanitol</code> GitHub account.
+                Push this project to your <strong className="text-zinc-950">Khadizanitol.github.io</strong> repository on branch <code className="font-mono text-zinc-900">main</code>.
               </li>
               <li>
-                Push this project to GitHub and enable <strong className="text-zinc-900">Settings → Pages → GitHub Actions</strong> (using Vite build output <code className="font-mono text-zinc-800">dist/</code>), or run <code className="font-mono text-zinc-800">npm run build</code> and upload the <code className="font-mono text-zinc-800">dist/</code> contents.
+                Open GitHub repo <strong className="text-zinc-950">Settings → Pages → Build and deployment → Source</strong> and switch it from &ldquo;Deploy from a branch&rdquo; to <strong className="text-orange-600">GitHub Actions</strong> (required so Vite builds your site instead of serving a blank page).
               </li>
               <li>
-                Your portrait at <code className="font-mono text-zinc-800">/assets/aistudio/Nitol_Pic_54262d55.jpeg</code> is bundled inside <code className="font-mono text-zinc-800">public/</code> so it resolves cleanly on <strong className="text-zinc-900">https://khadizanitol.github.io</strong>.
+                Wait ~60 seconds for the <code className="font-mono text-zinc-900">Deploy Portfolio to GitHub Pages</code> workflow to finish, then refresh <strong className="text-zinc-950">https://khadizanitol.github.io</strong>.
               </li>
             </ol>
           </div>
@@ -149,7 +149,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                   key={preset.id}
                   type="button"
                   onClick={() => applyPreset(preset.id)}
-                  className="px-3 py-1.5 text-xs font-medium text-zinc-800 bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors whitespace-nowrap"
+                  className="px-3 py-1.5 text-xs font-medium text-zinc-800 bg-zinc-100 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {preset.label}
                 </button>
@@ -168,7 +168,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                   type="text"
                   value={draft.name}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                  className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
                 />
               </div>
               <div>
@@ -180,7 +180,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                   type="email"
                   value={draft.email}
                   onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                  className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
                 />
               </div>
             </div>
@@ -194,7 +194,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                 type="text"
                 value={draft.kicker}
                 onChange={(e) => setDraft({ ...draft, kicker: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
               />
             </div>
 
@@ -208,7 +208,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                   type="text"
                   value={draft.headline}
                   onChange={(e) => setDraft({ ...draft, headline: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                  className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
                 />
               </div>
               <div>
@@ -220,7 +220,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                   type="text"
                   value={draft.headlineItalic}
                   onChange={(e) => setDraft({ ...draft, headlineItalic: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                  className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
                 />
               </div>
             </div>
@@ -234,7 +234,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                 rows={3}
                 value={draft.bio}
                 onChange={(e) => setDraft({ ...draft, bio: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700"
+                className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-orange-600"
               />
             </div>
 
@@ -254,7 +254,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadJson}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-700 border border-zinc-200 hover:border-zinc-400 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-700 border border-zinc-300 hover:border-zinc-500 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export Config</span>
@@ -263,7 +263,7 @@ export const CustomizeModal: React.FC<CustomizeModalProps> = ({
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-zinc-950 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap"
               >
                 {savedNotice && <Check className="w-4 h-4" />}
                 <span>{savedNotice ? 'Saved Locally' : 'Apply Changes'}</span>

@@ -89,7 +89,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
               <div>
                 <div className="text-xs text-zinc-500">Measured Outcome</div>
-                <div className="text-sm font-semibold text-blue-700 mt-0.5 tabular-nums">
+                <div className="text-sm font-semibold text-emerald-700 mt-0.5 tabular-nums">
                   {project.outcome}
                 </div>
               </div>
@@ -110,7 +110,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   onStartSimilar(project.title);
                   onClose();
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-zinc-950 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-blue-700"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-orange-600"
               >
                 <span>Inquire About Similar Work</span>
                 <ArrowUpRight className="w-4 h-4" />
