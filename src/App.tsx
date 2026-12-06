@@ -19,6 +19,7 @@ import { ProjectArtwork } from './components/ProjectArtwork';
 import { ProjectModal } from './components/ProjectModal';
 import { CustomizeModal } from './components/CustomizeModal';
 import { ScopeEstimator } from './components/ScopeEstimator';
+import { EngagementModels } from './components/EngagementModels';
 
 const STORAGE_KEY = 'khadizanitol_accounting_profile_v4';
 
@@ -52,7 +53,7 @@ export default function App() {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [projectScope, setProjectScope] = useState('Full-Cycle Monthly Bookkeeping');
-  const [budgetRange, setBudgetRange] = useState('$500 – $1,500 / mo');
+  const [budgetRange, setBudgetRange] = useState('Custom Quote After Free Review');
   const [projectMessage, setProjectMessage] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
   const [briefCopied, setBriefCopied] = useState(false);
@@ -137,6 +138,18 @@ export default function App() {
       setProjectScope('Full-Cycle Monthly Bookkeeping');
     }
     setProjectMessage(summary);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectEngagementTier = (tierTitle: string, scopeValue: string) => {
+    setProjectScope(scopeValue);
+    setBudgetRange('Custom Quote After Free Review');
+    setProjectMessage(
+      `Hi Khadiza, I am interested in your "${tierTitle}" engagement model. Please let me know what details you need to prepare a custom proposal.`
+    );
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
@@ -592,6 +605,8 @@ export default function App() {
           </div>
         </section>
 
+        <EngagementModels onSelectTier={handleSelectEngagementTier} />
+
         {/* Verified Platforms + Client Outcomes */}
         <section id="platforms" className="bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 sm:pt-24 pb-12">
@@ -842,7 +857,7 @@ export default function App() {
                   </div>
                   <div>
                     <label htmlFor="budget-range" className="block text-xs font-medium text-slate-700 mb-1.5">
-                      Estimated Budget
+                      Engagement Preference
                     </label>
                     <select
                       id="budget-range"
@@ -850,10 +865,10 @@ export default function App() {
                       onChange={(e) => setBudgetRange(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:bg-white focus:border-orange-600"
                     >
-                      <option value="Under $500">Under $500</option>
-                      <option value="$500 – $1,500 / mo">$500 – $1,500 / mo</option>
-                      <option value="$1,500 – $3,500">$1,500 – $3,500</option>
-                      <option value="Custom / Hourly Retainer">Custom / Hourly Retainer</option>
+                      <option value="Custom Quote After Free Review">Custom Quote After Free Review</option>
+                      <option value="Ongoing Monthly Retainer">Ongoing Monthly Retainer</option>
+                      <option value="Fixed-Scope Cleanup / Migration">Fixed-Scope Cleanup / Migration</option>
+                      <option value="Hourly Upwork / Fiverr Arrangement">Hourly Upwork / Fiverr Arrangement</option>
                     </select>
                   </div>
                 </div>

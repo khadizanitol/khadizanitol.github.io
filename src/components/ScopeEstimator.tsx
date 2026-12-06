@@ -135,6 +135,9 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onApplyScope }) 
             <div className="text-base sm:text-lg font-semibold text-white mt-1">
               {recommendation.cadence}
             </div>
+            <div className="text-xs font-mono text-orange-400 mt-1.5">
+              Investment: Custom Quote Based on Ledger Volume
+            </div>
           </div>
 
           <div className="border-t border-slate-800 pt-4 space-y-2.5">
