@@ -14,7 +14,12 @@ const SOFTWARES = [
   'Wave / Sage / Tally',
 ];
 const VOLUMES = ['Under 150 txns/mo', '150–500 txns/mo', '500+ txns/mo'];
-const NEEDS = ['Monthly Bookkeeping', 'Catch-Up / Clean-Up', 'AP/AR & Financial Pack'];
+const NEEDS = [
+  'Monthly Bookkeeping',
+  'Catch-Up / Clean-Up',
+  'Invoices, Bills & AR/AP',
+  'Payroll & Taxation',
+];
 
 export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onApplyScope }) => {
   const [software, setSoftware] = useState(SOFTWARES[0]);
@@ -36,8 +41,10 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onApplyScope }) 
       isCatchUp
         ? 'Historical bank, credit card & payout reconciliation'
         : 'Bank & credit card feed categorization & matching',
-      need === 'AP/AR & Financial Pack'
-        ? 'Weekly AP/AR aging schedule + vendor bill tracking'
+      need === 'Invoices, Bills & AR/AP'
+        ? 'Process invoices & bills, AR Receivable Summary & Due Invoice List'
+        : need === 'Payroll & Taxation'
+        ? 'Manage payroll runs, GST/VAT/Sales Tax & compliance workpapers'
         : 'Monthly Profit & Loss, Balance Sheet & Cash Flow report',
       'CPA-ready supporting schedules & variance summary',
     ];

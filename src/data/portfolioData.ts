@@ -103,14 +103,14 @@ export const DEFAULT_PROFILE: PortfolioProfile = {
       index: '01.',
       title: 'Full-Cycle Monthly Bookkeeping',
       description:
-        'Accurate day-to-day transaction categorization, general ledger maintenance, expense tracking, and reliable month-end closing procedures so your books stay tax-ready year-round.',
+        'Accurate day-to-day transaction categorization, general ledger maintenance, expense tracking, and reliable month-end closing procedures so your books stay audit-ready year-round.',
       deliverables: 'General Ledger · Chart of Accounts · Month-End Close',
     },
     {
       index: '02.',
       title: 'Catch-Up & Clean-Up Bookkeeping',
       description:
-        'Untangling months or years of uncategorized transactions, duplicate entries, and un-reconciled clearing accounts to bring historical books into 100% balance before tax deadlines.',
+        'Untangling months or years of uncategorized transactions, duplicate entries, and un-reconciled clearing accounts to bring historical books into 100% balance before deadlines.',
       deliverables: 'Historical Cleanup · Variance Resolution · CPA Handoff',
     },
     {
@@ -122,24 +122,38 @@ export const DEFAULT_PROFILE: PortfolioProfile = {
     },
     {
       index: '04.',
-      title: 'Accounts Payable (AP) & Receivable (AR)',
+      title: 'Process Invoices, Bills & AR/AP Control',
       description:
-        'Structured vendor bill tracking, payment scheduling, client invoicing, and aging summary reports that protect cash flow and prevent overdue receivables.',
-      deliverables: 'Invoice Management · Vendor Ledgers · AP/AR Aging Reports',
+        'End-to-end processing of customer invoices and vendor bills, structured AR Receivable Summary reporting, and proactive Due Invoice List tracking so cash flow stays predictable.',
+      deliverables: 'Process Invoices · Process Bills · AR Receivable Summary · Due Invoice List',
     },
     {
       index: '05.',
+      title: 'Manage Payroll & Employee Schedules',
+      description:
+        'Accurate pay-run preparation, timesheet and allowance mapping, payroll tax withholdings, and clean payroll journal reconciliations across QuickBooks, Xero, and MYOB.',
+      deliverables: 'Manage Payroll · Payroll Journals · Withholding & Benefits Reconciliation',
+    },
+    {
+      index: '06.',
+      title: 'Taxation & Compliance Workpapers',
+      description:
+        'Structured sales tax, VAT, GST, and BAS tracking alongside organized deduction schedules and clean trial balances prepared for smooth accountant and tax-agent filing.',
+      deliverables: 'Taxation · GST / VAT / Sales Tax · Tax-Ready Schedules',
+    },
+    {
+      index: '07.',
       title: 'Financial Statements & Management Reporting',
       description:
         'Executive-ready Profit & Loss (Income Statement), Balance Sheet, and Cash Flow Statements paired with concise variance notes for founders, lenders, and CPAs.',
       deliverables: 'Profit & Loss · Balance Sheet · Cash Flow Analysis',
     },
     {
-      index: '06.',
+      index: '08.',
       title: 'Cloud Migration & Excel Financial Models',
       description:
-        'Seamless migration from spreadsheets, Tally, or Wave into QuickBooks Online or Xero with verified opening trial balances and custom Excel reporting templates.',
-      deliverables: 'QBO / Xero Migration · Trial Balance Audit · Excel Schedules',
+        'Seamless migration across QuickBooks Desktop, QuickBooks Online, Xero, MYOB, EasyBusinessApp, Tally, or Wave with verified opening trial balances and Excel schedules.',
+      deliverables: 'QBO / Xero / MYOB Migration · Trial Balance Audit · Excel Schedules',
     },
   ],
   projects: [

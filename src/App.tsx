@@ -21,7 +21,7 @@ import { CustomizeModal } from './components/CustomizeModal';
 import { ScopeEstimator } from './components/ScopeEstimator';
 import { EngagementModels } from './components/EngagementModels';
 
-const STORAGE_KEY = 'khadizanitol_accounting_profile_v4';
+const STORAGE_KEY = 'khadizanitol_accounting_profile_v5';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -132,8 +132,10 @@ export default function App() {
   const handleApplyEstimatedScope = (summary: string, scopeName: string) => {
     if (scopeName.includes('Catch-Up')) {
       setProjectScope('Catch-Up & Clean-Up Books');
-    } else if (scopeName.includes('AP/AR')) {
-      setProjectScope('AP/AR & Financial Reporting');
+    } else if (scopeName.includes('Invoices')) {
+      setProjectScope('Process Invoices, Bills & AR/AP');
+    } else if (scopeName.includes('Payroll')) {
+      setProjectScope('Manage Payroll & Taxation');
     } else {
       setProjectScope('Full-Cycle Monthly Bookkeeping');
     }
@@ -849,10 +851,12 @@ export default function App() {
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:bg-white focus:border-orange-600"
                     >
                       <option value="Full-Cycle Monthly Bookkeeping">Full-Cycle Monthly Bookkeeping</option>
+                      <option value="Process Invoices, Bills & AR/AP">Process Invoices, Bills &amp; AR/AP</option>
+                      <option value="Manage Payroll & Taxation">Manage Payroll &amp; Taxation</option>
                       <option value="Catch-Up & Clean-Up Books">Catch-Up &amp; Clean-Up Books</option>
                       <option value="Bank & Payment Reconciliation">Bank &amp; Payment Reconciliation</option>
                       <option value="AP/AR & Financial Reporting">AP/AR &amp; Financial Reporting</option>
-                      <option value="QuickBooks / Xero Migration">QuickBooks / Xero Migration</option>
+                      <option value="QuickBooks / Xero / MYOB Migration">QuickBooks / Xero / MYOB Migration</option>
                     </select>
                   </div>
                   <div>
