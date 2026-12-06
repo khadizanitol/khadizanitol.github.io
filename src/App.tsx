@@ -20,7 +20,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { CustomizeModal } from './components/CustomizeModal';
 import { ScopeEstimator } from './components/ScopeEstimator';
 
-const STORAGE_KEY = 'khadizanitol_accounting_profile_v3';
+const STORAGE_KEY = 'khadizanitol_accounting_profile_v4';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -329,6 +329,18 @@ export default function App() {
                       <span>Fiverr</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
+                    <span aria-hidden="true" className="text-slate-300">
+                      /
+                    </span>
+                    <a
+                      href={profile.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#0B1324] hover:text-orange-600 transition-colors whitespace-nowrap"
+                    >
+                      <span>Facebook</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
                     <span aria-hidden="true" className="text-slate-300 hidden sm:inline">
                       ·
                     </span>
@@ -588,11 +600,11 @@ export default function App() {
                 Verified Profiles &amp; Hire Channels
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1324] text-balance">
-                Hire securely on Upwork, Fiverr, or connect directly via LinkedIn.
+                Hire securely on Upwork, Fiverr, or connect via LinkedIn &amp; Facebook.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
@@ -608,7 +620,7 @@ export default function App() {
                     LinkedIn
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Review full accounting experience, credentials, and direct remote consulting availability.
+                    Review full accounting experience, credentials, and remote consulting availability.
                   </p>
                 </div>
                 <div className="text-xs font-mono text-slate-500 truncate">
@@ -631,7 +643,7 @@ export default function App() {
                     Upwork
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Ongoing monthly bookkeeping, QuickBooks/Xero cleanup contracts, and verified client feedback.
+                    Ongoing monthly bookkeeping, QuickBooks/Xero cleanup contracts, and verified reviews.
                   </p>
                 </div>
                 <div className="text-xs font-mono text-slate-500 truncate">
@@ -654,11 +666,34 @@ export default function App() {
                     Fiverr
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Structured packages for bank reconciliation, financial statement preparation, and catch-up books.
+                    Structured packages for bank reconciliation, financial statements, and catch-up books.
                   </p>
                 </div>
                 <div className="text-xs font-mono text-slate-500 truncate">
                   fiverr.com/sellers/khadiza_nitol
+                </div>
+              </a>
+
+              <a
+                href={profile.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-slate-50 border border-slate-200 hover:border-orange-500 rounded-2xl p-6 flex flex-col justify-between gap-6 transition-colors"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                    <span>04 · Direct Community</span>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-orange-600 transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0B1324] group-hover:text-orange-600 transition-colors">
+                    Facebook
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Follow updates, quick consultations, and direct messaging for bookkeeping inquiries.
+                  </p>
+                </div>
+                <div className="text-xs font-mono text-slate-500 truncate">
+                  facebook.com/nitolmijan
                 </div>
               </a>
             </div>
@@ -906,6 +941,14 @@ export default function App() {
               className="hover:text-orange-600 transition-colors"
             >
               Fiverr
+            </a>
+            <a
+              href={profile.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-orange-600 transition-colors"
+            >
+              Facebook
             </a>
             <button
               type="button"

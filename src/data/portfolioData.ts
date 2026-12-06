@@ -59,6 +59,7 @@ export interface PortfolioProfile {
   linkedinUrl: string;
   upworkUrl: string;
   fiverrUrl: string;
+  facebookUrl: string;
   metrics: MetricItem[];
   softwareStack: SoftwareItem[];
   services: ServiceItem[];
@@ -76,9 +77,10 @@ export const DEFAULT_PROFILE: PortfolioProfile = {
   email: 'khadizanitol@gmail.com',
   domain: 'khadizanitol.github.io',
   portraitUrl: '/assets/aistudio/Nitol_Pic_54262d55.jpeg',
-  linkedinUrl: 'https://www.linkedin.com/in/khadiza-nitol-56a55b159',
+  linkedinUrl: 'https://www.linkedin.com/in/khadiza-nitol-56a55b159/',
   upworkUrl: 'https://www.upwork.com/freelancers/khadizanitol',
   fiverrUrl: 'https://www.fiverr.com/sellers/khadiza_nitol',
+  facebookUrl: 'https://www.facebook.com/nitolmijan/',
   metrics: [
     { value: '100%', label: 'Bank & Ledger Reconciliation Accuracy' },
     { value: '9+ Platforms', label: 'QuickBooks Online & Desktop, Xero, MYOB, Wave & Excel' },
